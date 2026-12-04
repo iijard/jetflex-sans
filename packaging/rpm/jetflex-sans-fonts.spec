@@ -3,7 +3,7 @@ Version:        0.4
 Release:        1%{?dist}
 Summary:        Proportional font with a terminal look
 License:        OFL-1.1
-URL:            https://github.com/OWNER/jetflex-sans
+URL:            https://github.com/iijard/jetflex-sans
 Source0:        %{url}/releases/download/v%{version}/JetFlexSans-%{version}.zip
 BuildArch:      noarch
 BuildRequires:  unzip

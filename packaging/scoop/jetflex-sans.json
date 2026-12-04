@@ -1,10 +1,10 @@
 {
   "version": "0.5",
   "description": "JetFlex Sans, a proportional font with a terminal look",
-  "homepage": "https://github.com/OWNER/jetflex-sans",
+  "homepage": "https://github.com/iijard/jetflex-sans",
   "license": "OFL-1.1",
-  "url": "https://github.com/OWNER/jetflex-sans/releases/download/v0.5/JetFlexSans-0.5.zip",
-  "hash": "REPLACE_WITH_SHA256_OF_ZIP",
+  "url": "https://github.com/iijard/jetflex-sans/releases/download/v0.5/JetFlexSans-0.5.zip",
+  "hash": "e9cb9a392f66706bc9812f0d2e60a1bfc8f2e6d61fb221e98f9d66bfa0958e70",
   "extract_dir": "JetFlexSans-0.5",
   "installer": {
     "script": [
@@ -21,7 +21,7 @@
   },
   "checkver": "github",
   "autoupdate": {
-    "url": "https://github.com/OWNER/jetflex-sans/releases/download/v$version/JetFlexSans-$version.zip",
+    "url": "https://github.com/iijard/jetflex-sans/releases/download/v$version/JetFlexSans-$version.zip",
     "extract_dir": "JetFlexSans-$version"
   }
 }
