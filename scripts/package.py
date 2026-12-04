@@ -7,15 +7,31 @@ from fontTools import subset
 ROOT = Path(__file__).resolve().parent.parent
 FONTS, DIST = ROOT / "fonts", ROOT / "dist"
 LATIN = list(range(0x20, 0x7F)) + list(range(0xA0, 0x100)) + [0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026]
-EXT = list(range(0x100, 0x180))
-RANGES = {"latin": "U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026",
-          "latin-ext": "U+0100-017F"}
+FEATURES = ["kern", "mark", "mkmk", "frac", "sups", "subs", "sinf", "numr", "dnom", "case"]
+SUBSETS = {
+    "latin": ("U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122", None),
+    "latin-ext": ("U+0100-0130,U+0132-0151,U+0154-017F,U+1E9E", None),
+    "vietnamese": ("U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9,U+20AB", None),
+    "cyrillic": ("U+0400-04FF,U+2116", None),
+    "greek": ("U+0370-03FF", None),
+    "symbols": ("U+2020-2021,U+2030,U+2032-2033,U+2070-209F,U+20B9,U+20BD,U+2190-2194,U+21D2,U+21D4,U+2212,U+221A,U+221E,U+2248,U+2260,U+2264-2265", None),
+}
+
+
+def codes_of(rng):
+    out = []
+    for part in rng.replace("U+", "").split(","):
+        a, _, b = part.partition("-")
+        out += range(int(a, 16), int(b or a, 16) + 1)
+    return out
+
+
 FAMILIES = {"JetFlexSans": "JetFlex Sans"}
 
 
 def sub(src, codes, out, features=None):
     f = TTFont(src)
-    o = subset.Options(); o.layout_features = features or ["kern", "mark", "mkmk"]; o.name_IDs = ["*"]; o.notdef_outline = True
+    o = subset.Options(); o.layout_features = features or FEATURES; o.name_IDs = ["*"]; o.notdef_outline = True
     o.glyph_names = False; o.hinting = False; o.flavor = "woff2"
     s = subset.Subsetter(o); s.populate(unicodes=codes); s.subset(f)
     f.flavor = "woff2"; f.save(out)
@@ -27,6 +43,7 @@ def hint(src, dst):
         import ttfautohint
         ttfautohint.ttfautohint(in_file=str(src), out_file=str(dst), no_info=True, hinting_range_min=8, hinting_range_max=50,
                                 default_script="latn", fallback_script="latn")
+        f = TTFont(dst); f["head"].flags |= 8; f.save(dst)   # round ppem values to integers (hinted fonts)
         return True
     except Exception as e:
         print("  hinting skipped:", e)
@@ -52,15 +69,16 @@ def main():
     for vf in sorted(FONTS.glob("*[[]wght[]].ttf")):
         italic = "Italic" in vf.name
         base = "JetFlexSans-Italic[wght]" if italic else "JetFlexSans[wght]"
-        for name, codes in (("latin", LATIN), ("latin-ext", EXT)):
+        for name, (rng, _) in SUBSETS.items():
             out = DIST / "web" / f"{base.replace('[wght]', '-VF')}-{name}.woff2"
-            n = sub(vf, codes, out)
+            n = sub(vf, codes_of(rng), out)
             print(f"  {out.name} {n/1024:.1f} KB")
             css.append(f'@font-face{{font-family:"JetFlex Sans";font-style:{"italic" if italic else "normal"};font-weight:300 700;font-display:swap;'
-                       f'src:url("{out.name}") format("woff2");unicode-range:{RANGES[name]}}}')
-    for p in sorted(FONTS.glob("JetFlexSans-*.woff2")):
+                       f'src:url("{out.name}") format("woff2");unicode-range:{rng}}}')
+    for p in sorted(FONTS.glob("JetFlexSans-*.ttf")):
         if "[" in p.name: continue
-        shutil.copy(p, DIST / "web" / p.name)
+        for name, (rng, _) in SUBSETS.items():
+            sub(p, codes_of(rng), DIST / "web" / f"{p.stem}-{name}.woff2")
     (DIST / "web" / "jetflex-sans.css").write_text("/* JetFlex Sans, variable font with unicode-range subsets. Font-family: \"JetFlex Sans\". */\n" + "\n".join(css) + "\n")
     (DIST / "web" / "jetflex-sans-static.css").write_text(static_css())
     # JetFlex Mono: hinted TTF, variable, web
@@ -83,19 +101,21 @@ def main():
     if (ROOT / "third_party/nerd-fonts").exists():
         shutil.copytree(ROOT / "third_party/nerd-fonts", DIST / "icons" / "LICENSES", dirs_exist_ok=True)
     shutil.copy(ROOT / "OFL.txt", DIST / "OFL.txt")
-    total = sum(f.stat().st_size for f in (DIST / "web").glob("*-VF-latin.woff2"))
+    total = sum(f.stat().st_size for f in (DIST / "web").glob("JetFlexSans*-VF-*.woff2"))
     print("done; variable latin woff2 total", total / 1024, "KB")
 
 
 def static_css():
     W = {"Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
-    out = ["/* JetFlex Sans, static weights (use jetflex-sans.css for the variable font) */"]
+    out = ["/* JetFlex Sans, static weights split by script (use jetflex-sans.css for the variable font) */"]
     for n, w in W.items():
         for it in ("", "Italic"):
             nm = (n if n != "Regular" else "") + it if (n != "Regular" or not it) else "Italic"
-            fn = f"JetFlexSans-{nm if nm else 'Regular'}.woff2"
-            if (DIST / "web" / fn).exists():
-                out.append(f'@font-face{{font-family:"JetFlex Sans";font-style:{"italic" if it else "normal"};font-weight:{w};font-display:swap;src:url("{fn}") format("woff2")}}')
+            stem = f"JetFlexSans-{nm if nm else 'Regular'}"
+            for name, (rng, _) in SUBSETS.items():
+                fn = f"{stem}-{name}.woff2"
+                if (DIST / "web" / fn).exists():
+                    out.append(f'@font-face{{font-family:"JetFlex Sans";font-style:{"italic" if it else "normal"};font-weight:{w};font-display:swap;src:url("{fn}") format("woff2");unicode-range:{rng}}}')
     return "\n".join(out) + "\n"
 
 

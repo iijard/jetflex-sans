@@ -44,6 +44,28 @@ px = f"{S}/fontsource-ibm-plex-sans-5.3.0/package/files/ibm-plex-sans-latin-ext-
 g = load(px); g.save("build/PLEXX-400.ttf")
 merge("build/PLEX-400.ttf", "build/PLEXX-400.ttf", "build/PLEX-400.ttf")
 
+
+# ---- Cyrillic, Greek and Vietnamese subsets (widths from Plex/Recursive, shapes from JetBrains Mono) ----
+SCRIPTS = ["cyrillic", "cyrillic-ext", "greek", "vietnamese"]
+def exists(path):
+    import os; return os.path.exists(path)
+
+for w in (300, 400, 500, 600, 700):
+    for sc in SCRIPTS:
+        part = jb.replace("-latin-wght", f"-{sc}-wght")
+        if exists(part):
+            g = instancer.instantiateVariableFont(load(part), {"wght": w}, inplace=False)
+            g.save("build/_part.ttf"); merge(f"build/JBM-{w}.ttf", "build/_part.ttf", f"build/JBM-{w}.ttf")
+
+for sc in SCRIPTS:
+    pp = f"{S}/fontsource-ibm-plex-sans-5.3.0/package/files/ibm-plex-sans-{sc}-400-normal.woff2"
+    if exists(pp):
+        load(pp).save("build/_part.ttf"); merge("build/PLEX-400.ttf", "build/_part.ttf", "build/PLEX-400.ttf")
+    rp = rc.replace("-latin-full", f"-{sc}-full")
+    if exists(rp):
+        g = instancer.instantiateVariableFont(load(rp), pins, inplace=False)
+        g.save("build/_part.ttf"); merge("build/REC-400.ttf", "build/_part.ttf", "build/REC-400.ttf")
+
 # ---- symbols (arrows, math, super/subscripts, currency) from the full release ----
 sys.path.insert(0, "scripts")
 import jbmfull
@@ -84,6 +106,11 @@ for w in (300, 400, 500, 600, 700):
     g = instancer.instantiateVariableFont(load(jbi), {"wght": w}, inplace=False); g.save(f"build/JBMI0-{w}.ttf")
     gx = instancer.instantiateVariableFont(load(jbix), {"wght": w}, inplace=False); gx.save(f"build/JBMIX-{w}.ttf")
     merge(f"build/JBMI0-{w}.ttf", f"build/JBMIX-{w}.ttf", f"build/JBMI-raw-{w}.ttf")
+    for sc in SCRIPTS:
+        part = jbi.replace("-latin-wght", f"-{sc}-wght")
+        if exists(part):
+            g = instancer.instantiateVariableFont(load(part), {"wght": w}, inplace=False)
+            g.save("build/_part.ttf"); merge(f"build/JBMI-raw-{w}.ttf", "build/_part.ttf", f"build/JBMI-raw-{w}.ttf")
     if jbmfull.available():
         sp = jbmfull.symbols_part(w, True, set(TTFont(f"build/JBMI-raw-{w}.ttf").getBestCmap()))
         if sp is not None:

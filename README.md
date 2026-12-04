@@ -15,13 +15,14 @@ Compared with the two fonts it comes from:
 - Five weights (Light, Regular, Medium, SemiBold, Bold), each with a true italic
 - Variable font (`wght` axis 300 to 700) in upright and italic, plus static fonts
 - Formats: TTF (hinted, for Windows and desktop apps), OTF (CFF), WOFF2 for the web
-- Basic Latin, Latin-1 Supplement and Latin Extended-A (accented letters for most Western and Central European languages), plus common punctuation
+- Latin (Basic, Latin-1, Extended-A), Cyrillic, Greek and Vietnamese, plus common punctuation, currency, arrows, math, fractions and super/subscripts
+- OpenType features: `frac`, `sups`, `subs`, `sinf`, `numr`, `dnom` and `case` (digits are tabular by default)
 - Tabular digits, so numbers line up in tables
 - Class-based kerning (about 3,500 pairs per weight, applied to accented letters too)
 - Euro and other currency signs, arrows, common math symbols, fractions and superscripts
 - No programming ligatures and no icon glyphs in the Sans (see JetFlex Mono and the icon fonts below)
 
-Sizes: a static weight is about 17 KB as WOFF2 and about 100 KB as a hinted TTF. On the web the variable font loads in two pieces: 32 KB for Basic Latin plus symbols and 18 KB for Latin Extended.
+Sizes: a static weight is about 15 KB as WOFF2 for Latin, with Cyrillic (5 KB), Greek (4 KB), Vietnamese (3 KB) and symbols (3 KB) in separate files that browsers fetch only when a page uses them. A hinted TTF is about 210 KB with every script. The variable font is about 41 KB for Latin.
 
 ## Install
 
@@ -44,7 +45,7 @@ Use `install.sh variable` or `install.ps1 -Kind variable` for the variable font.
 <style>body { font-family: "JetFlex Sans", system-ui, sans-serif; font-weight: 400; }</style>
 ```
 
-`jetflex-sans.css` loads the variable font in two unicode-range pieces (Basic Latin about 31 KB, Latin Extended-A about 19 KB), so pages only fetch what they use. `jetflex-sans-static.css` loads individual weights instead.
+`jetflex-sans.css` loads the variable font in unicode-range pieces (Latin, Latin Extended, Vietnamese, Cyrillic, Greek, symbols), so pages only fetch what they use. `jetflex-sans-static.css` does the same for individual weights.
 
 ## JetFlex Mono and icons
 
@@ -83,7 +84,7 @@ Output goes to `fonts/` (raw builds) and `dist/` (release layout). Change `FAMIL
 
 - Narrow letters (`i l j t f r`) are rebuilt by compressing their serifs, which is serviceable but not hand-drawn.
 - Spacing and kerning are automatic. Expect the odd pair, especially around punctuation.
-- JetFlex Sans is Latin only: no Greek, Cyrillic, Vietnamese or Latin Extended-B (JetFlex Mono covers Greek, Cyrillic and Vietnamese).
+- JetFlex Sans has no Latin Extended-B beyond Vietnamese letters, no Bulgarian or Serbian Cyrillic forms (`locl`), no small caps and no stylistic sets yet.
 - The icon fonts are about 2 MB each because of the size of the icon sets.
 - The variable font uses one kerning set (Regular) for all weights to stay small.
 

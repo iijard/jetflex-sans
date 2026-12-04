@@ -41,7 +41,9 @@ def make(italic=False):
     cm = vf.getBestCmap()
     sys.path.insert(0, str(Path(__file__).parent))
     from kernfea import add_kern
+    import features
     add_kern(vf, {(p[0], p[1]): v for p, v in sets[400].items()})
+    features.add_gsub(vf)
     # names
     nm = vf["name"]
     for r in list(nm.names):

@@ -61,7 +61,7 @@ def add_kern(font, pairs):
     names = font.getGlyphOrder()
     a, b = names[1] if len(names) > 1 else names[0], names[0]
     a = next(n for n in names if n not in (".notdef",))
-    addOpenTypeFeaturesFromString(font, f"languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nfeature kern {{ pos {a} {a} 0; }} kern;")
+    addOpenTypeFeaturesFromString(font, f"languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem grek dflt;\nlanguagesystem cyrl dflt;\nfeature kern {{ pos {a} {a} 0; }} kern;", tables=["GPOS"])
     st = buildPairPosClassesSubtable(sub, gm)
     lk = font["GPOS"].table.LookupList.Lookup[0]
     lk.SubTable = [st]; lk.SubTableCount = 1

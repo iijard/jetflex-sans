@@ -37,6 +37,11 @@ EXTRA = [0xA0, 0xA1, 0xA2, 0xA3, 0xA5, 0xA7, 0xA9, 0xAB, 0xAE, 0xB0, 0xB1, 0xB5,
          0x20AC, 0x20B9, 0x20BD, 0x2122, 0x2039, 0x203A, 0x2030, 0x2020, 0x2021, 0x201A, 0x201E, 0x2032, 0x2033, 0x2116,
          0xB2, 0xB3, 0xB9, 0xBC, 0xBD, 0xBE, 0x2190, 0x2191, 0x2192, 0x2193, 0x2194, 0x21D2, 0x21D4,
          0x2212, 0x2248, 0x2260, 0x2264, 0x2265, 0x221E, 0x221A] + list(range(0xC0, 0x180))
+# Greek, Cyrillic and Vietnamese
+EXTRA += [0x386] + list(range(0x388, 0x38B)) + [0x38C] + list(range(0x38E, 0x3A2)) + list(range(0x3A3, 0x3CF))
+EXTRA += list(range(0x400, 0x460)) + [0x490, 0x491, 0x492, 0x493, 0x4D8, 0x4D9, 0x4E8, 0x4E9, 0x2116]
+EXTRA += list(range(0x2070, 0x207A)) + list(range(0x2080, 0x208A))
+EXTRA += [0x1A0, 0x1A1, 0x1AF, 0x1B0, 0x20AB, 0x1E9E] + list(range(0x1EA0, 0x1EFA))
 CHARS = [chr(c) for c in sorted(set(list(range(0x20, 0x7F)) + EXTRA))]
 try:
     _cm = TTFont(BUILD / "JBM-400.ttf").getBestCmap()
@@ -324,8 +329,8 @@ def build_weight(wght, style, ratios, verbose=False):
             hmtx[name] = (round(T * n_adv), 0)
             continue
         ink, left, top = r
-        ratio = ratios.get(ch) or 1.0
-        T = ratio * n_adv
+        ratio = ratios.get(ch)
+        T = ratio * n_adv if ratio else ink.shape[1] + 2 * style["sb_straight"]
 
         if is_warp(ch):
             cat = unicodedata.category(ch)
@@ -433,9 +438,15 @@ def kern_pairs(path, verbose=False):
     nn = gap("n", "n")
     oo = gap("o", "o")
     hi, lo = nn * 1.30, oo * 0.60
+    def script(c):
+        n = unicodedata.name(c, "")
+        return "cyr" if n.startswith("CYRILLIC") else "grk" if n.startswith("GREEK") else "lat" if n.startswith("LATIN") else ""
     pairs = {}
     for a in chars:
         for b in chars:
+            sa, sb = script(a), script(b)
+            if sa and sb and sa != sb:
+                continue   # no kerning across scripts: mixed-script pairs are rare and cost size
             g = gap(a, b)
             if g is None:
                 continue
@@ -550,7 +561,10 @@ def open_up(font):
 
 def finish(font, pairs, wght, style):
     from kernfea import add_kern
+    import features
+    features.make_glyphs(font)
     add_kern(font, pairs)
+    features.add_gsub(font)
     open_up(font)
     set_names(font, wght, style)
     font["OS/2"].recalcAvgCharWidth(font)
