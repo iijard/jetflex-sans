@@ -15,7 +15,7 @@ Compared with the two fonts it comes from:
 - Five weights (Light, Regular, Medium, SemiBold, Bold), each with a true italic
 - Variable font (`wght` axis 300 to 700) in upright and italic, plus static fonts
 - Formats: TTF (hinted, for Windows and desktop apps), OTF (CFF), WOFF2 for the web
-- Latin (Basic, Latin-1, Extended-A), Cyrillic, Greek and Vietnamese, plus common punctuation, currency, arrows, math, fractions and super/subscripts
+- Latin (Basic, Latin-1, Extended-A), Cyrillic, Greek and Vietnamese, plus Thai, Arabic and Persian in the static fonts (the variable fonts stay Latin, Cyrillic, Greek and Vietnamese), plus common punctuation, currency, arrows, math, fractions and super/subscripts
 - OpenType features: `frac`, `sups`, `subs`, `sinf`, `numr`, `dnom` and `case` (digits are tabular by default)
 - Tabular digits, so numbers line up in tables
 - Class-based kerning (about 3,500 pairs per weight, applied to accented letters too)
@@ -84,6 +84,8 @@ Output goes to `fonts/` (raw builds) and `dist/` (release layout). Change `FAMIL
 
 - Narrow letters (`i l j t f r`) are rebuilt by compressing their serifs, which is serviceable but not hand-drawn.
 - Spacing and kerning are automatic. Expect the odd pair, especially around punctuation.
+- Thai, Arabic and Persian shapes and shaping rules come from IBM Plex Sans Thai and Arabic (SIL OFL 1.1, licences in `third_party/ibm-plex-sans-thai-arabic`). They sit in the static fonts and as separate web files; they are not in the variable fonts, and they are not designed to match the JetBrains Mono letter shapes.
+- Chinese, Japanese and Korean are not included (thousands of glyphs each); use a system CJK font as the fallback.
 - JetFlex Sans has no Latin Extended-B beyond Vietnamese letters, no Bulgarian or Serbian Cyrillic forms (`locl`), no small caps and no stylistic sets yet.
 - The icon fonts are about 2 MB each because of the size of the icon sets.
 - The variable font uses one kerning set (Regular) for all weights to stay small.

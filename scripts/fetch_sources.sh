@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p src build
 cd src
-for p in @fontsource-variable/jetbrains-mono @fontsource/ibm-plex-sans @fontsource/iosevka-aile @fontsource-variable/recursive; do
+for p in @fontsource-variable/jetbrains-mono @fontsource/ibm-plex-sans @fontsource/iosevka-aile @fontsource-variable/recursive @fontsource/ibm-plex-sans-thai @fontsource/ibm-plex-sans-arabic; do
   npm pack "$p" >/dev/null
 done
 for f in *.tgz; do

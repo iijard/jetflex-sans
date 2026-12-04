@@ -7,13 +7,16 @@ from fontTools import subset
 ROOT = Path(__file__).resolve().parent.parent
 FONTS, DIST = ROOT / "fonts", ROOT / "dist"
 LATIN = list(range(0x20, 0x7F)) + list(range(0xA0, 0x100)) + [0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026]
-FEATURES = ["kern", "mark", "mkmk", "frac", "sups", "subs", "sinf", "numr", "dnom", "case"]
+STATIC_ONLY = ("thai", "arabic")   # shaping rules cannot live in the variable fonts
+FEATURES = ["kern", "mark", "mkmk", "ccmp", "calt", "liga", "init", "medi", "fina", "rlig", "locl", "frac", "sups", "subs", "sinf", "numr", "dnom", "case"]
 SUBSETS = {
     "latin": ("U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122", None),
     "latin-ext": ("U+0100-0130,U+0132-0151,U+0154-017F,U+1E9E", None),
     "vietnamese": ("U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9,U+20AB", None),
     "cyrillic": ("U+0400-04FF,U+2116", None),
     "greek": ("U+0370-03FF", None),
+    "thai": ("U+0E01-0E5B", None),
+    "arabic": ("U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF", None),
     "symbols": ("U+2020-2021,U+2030,U+2032-2033,U+2070-209F,U+20B9,U+20BD,U+2190-2194,U+21D2,U+21D4,U+2212,U+221A,U+221E,U+2248,U+2260,U+2264-2265", None),
 }
 
@@ -70,6 +73,8 @@ def main():
         italic = "Italic" in vf.name
         base = "JetFlexSans-Italic[wght]" if italic else "JetFlexSans[wght]"
         for name, (rng, _) in SUBSETS.items():
+            if name in STATIC_ONLY:
+                continue   # Thai ships as static weights (see below)
             out = DIST / "web" / f"{base.replace('[wght]', '-VF')}-{name}.woff2"
             n = sub(vf, codes_of(rng), out)
             print(f"  {out.name} {n/1024:.1f} KB")
@@ -79,6 +84,10 @@ def main():
         if "[" in p.name: continue
         for name, (rng, _) in SUBSETS.items():
             sub(p, codes_of(rng), DIST / "web" / f"{p.stem}-{name}.woff2")
+    for script in STATIC_ONLY:
+        for n, w in {"Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}.items():
+            css.append(f'@font-face{{font-family:"JetFlex Sans";font-style:normal;font-weight:{w};font-display:swap;'
+                       f'src:url("JetFlexSans-{n}-{script}.woff2") format("woff2");unicode-range:{SUBSETS[script][0]}}}')
     (DIST / "web" / "jetflex-sans.css").write_text("/* JetFlex Sans, variable font with unicode-range subsets. Font-family: \"JetFlex Sans\". */\n" + "\n".join(css) + "\n")
     (DIST / "web" / "jetflex-sans-static.css").write_text(static_css())
     # JetFlex Mono: hinted TTF, variable, web

@@ -9,6 +9,7 @@ python3 scripts/build_font.py --quiet
 python3 scripts/build_font.py --quiet --italic
 python3 scripts/make_variable.py
 python3 scripts/make_variable.py --italic
+python3 scripts/add_scripts.py
 python3 scripts/make_otf.py
 python3 scripts/build_mono.py
 python3 scripts/build_mono.py --variable
