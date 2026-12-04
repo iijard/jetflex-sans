@@ -10,6 +10,12 @@ mkdir -p "$STAGE"
 cp -r dist/ttf dist/otf dist/variable dist/web install OFL.txt README.md "$STAGE"/
 (cd release && zip -qr "JetFlexSans-$VER.zip" "JetFlexSans-$VER")
 rm -rf "$STAGE"
+# complete (all scripts)
+if [ -d dist/complete/ttf ]; then
+  C="release/JetFlexSansComplete-$VER"; mkdir -p "$C/dist"
+  cp -r dist/complete "$C/dist/complete"; cp -r install OFL.txt README.md "$C"/
+  (cd release && zip -qr "JetFlexSansComplete-$VER.zip" "JetFlexSansComplete-$VER"); rm -rf "$C"
+fi
 # mono + icon zips
 if [ -d dist/mono ]; then
   M="release/JetFlexMono-$VER"; mkdir -p "$M/dist"; cp -r dist/mono "$M/dist/mono"; cp -r install OFL.txt "$M"/
@@ -34,8 +40,8 @@ Priority: optional
 Architecture: all
 Installed-Size: $SIZE
 Maintainer: JD <jd@users.noreply.github.com>
-Description: JetFlex Sans, a proportional font with a terminal look
- Proportional text font with JetBrains Mono letter shapes. Five weights with italics.
+Description: JetFlex Sans Core, a proportional font with a terminal look
+ Proportional text font with JetBrains Mono letter shapes. Latin, accents and essential symbols, five weights with italics.
 CTL
   dpkg-deb --build --root-owner-group "$D" "release/fonts-jetflex-sans_${VER}_all.deb" >/dev/null
   rm -rf release/deb

@@ -85,7 +85,7 @@ def rename(font, family, ps_family, sub, ps_sub):
     base = family
     sn = sub
     e = {1: base if ribbi else f"{base} {sn.split(' ')[0]}", 2: sub if ribbi else ("Italic" if "Italic" in sub else "Regular"),
-         3: f"0.4;{ps_family}-{ps_sub}", 4: f"{family} {sub}", 6: f"{ps_family}-{ps_sub}"}
+         3: f"0.5;{ps_family}-{ps_sub}", 4: f"{family} {sub}", 6: f"{ps_family}-{ps_sub}"}
     if not ribbi: e[16], e[17] = base, sub
     for i, s in e.items(): nm.setName(s, i, 3, 1, 0x409)
     nm.setName(nm.getDebugName(0) + " Icon glyphs from Nerd Fonts Symbols Only (MIT and per-set licenses).", 0, 3, 1, 0x409)

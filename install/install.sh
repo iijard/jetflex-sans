@@ -1,10 +1,12 @@
 #!/usr/bin/env sh
 # Install JetFlex Sans for the current user (Linux and macOS).
-# Usage: sh install.sh [ttf|otf|variable|mono|mono-variable|icons]   (default: ttf)
+# Usage: sh install.sh [ttf|otf|variable|complete|complete-otf|mono|mono-variable|icons]   (default: ttf)
 set -e
 KIND="${1:-ttf}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 case "$KIND" in
+  complete) KIND=complete/ttf ;;
+  complete-otf) KIND=complete/otf ;;
   mono) KIND=mono/ttf ;;
   mono-variable) KIND=mono/variable ;;
 esac

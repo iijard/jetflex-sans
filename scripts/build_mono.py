@@ -13,7 +13,7 @@ from fontTools.merge import Merger
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src/fontsource-variable-jetbrains-mono-5.3.0/package/files"
 BUILD, OUT = ROOT / "build", ROOT / "fonts" / "mono"
-FAMILY, PS, AUTHOR, VERSION = "JetFlex Mono", "JetFlexMono", "JD", "0.4"
+FAMILY, PS, AUTHOR, VERSION = "JetFlex Mono", "JetFlexMono", "JD", "0.5"
 STYLES = {300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
 SUBSETS = ["latin", "latin-ext", "vietnamese", "greek", "cyrillic", "cyrillic-ext"]
 

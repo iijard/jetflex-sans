@@ -29,7 +29,7 @@ OUT = ROOT / "fonts"
 FAMILY = "JetFlex Sans"
 PS_FAMILY = "JetFlexSans"
 AUTHOR = "JD"
-VERSION = "0.4"
+VERSION = "0.5"
 
 EXTRA = [0xA0, 0xA1, 0xA2, 0xA3, 0xA5, 0xA7, 0xA9, 0xAB, 0xAE, 0xB0, 0xB1, 0xB5, 0xB6, 0xB7, 0xBB, 0xBF,
          0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026, 0x2022,
@@ -562,6 +562,7 @@ def open_up(font):
 def finish(font, pairs, wght, style):
     from kernfea import add_kern
     import features
+    features.add_alt_zero(font, wght, ITALIC)
     features.make_glyphs(font)
     add_kern(font, pairs)
     features.add_gsub(font)

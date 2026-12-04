@@ -1,6 +1,6 @@
 # Homebrew cask template for a personal tap (replace OWNER and sha256 after the first release).
 cask "font-jetflex-sans" do
-  version "0.4"
+  version "0.5"
   sha256 "REPLACE_WITH_SHA256_OF_ZIP"
 
   url "https://github.com/OWNER/jetflex-sans/releases/download/v#{version}/JetFlexSans-#{version}.zip"

@@ -1,11 +1,11 @@
 {
-  "version": "0.4",
+  "version": "0.5",
   "description": "JetFlex Sans, a proportional font with a terminal look",
   "homepage": "https://github.com/OWNER/jetflex-sans",
   "license": "OFL-1.1",
-  "url": "https://github.com/OWNER/jetflex-sans/releases/download/v0.4/JetFlexSans-0.4.zip",
+  "url": "https://github.com/OWNER/jetflex-sans/releases/download/v0.5/JetFlexSans-0.5.zip",
   "hash": "REPLACE_WITH_SHA256_OF_ZIP",
-  "extract_dir": "JetFlexSans-0.4",
+  "extract_dir": "JetFlexSans-0.5",
   "installer": {
     "script": [
       "$fontDir = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",

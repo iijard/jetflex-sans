@@ -2,7 +2,7 @@
 
 A proportional font with a terminal look. The letter shapes come from JetBrains Mono, but each glyph has its own width, so it reads like a normal text font instead of a fixed-width one.
 
-Status: v0.4, experimental. Good for UI text, documents, websites and reference sheets. For code blocks and terminals use the matching fixed-width companion, JetFlex Mono, which is in the same repository.
+Status: v0.5, experimental. Good for UI text, documents, websites and reference sheets. For code blocks and terminals use the matching fixed-width companion, JetFlex Mono, which is in the same repository.
 
 ![Specimen](docs/specimen.png)
 
@@ -10,13 +10,24 @@ Compared with the two fonts it comes from:
 
 ![JetFlex Sans next to JetBrains Mono and IBM Plex Sans](docs/specimen-compare.png)
 
-## What is in v0.4
+## Downloads
+
+| Download | What is in it |
+| --- | --- |
+| **JetFlex Sans** (main) | Latin with Latin-1 and Latin Extended-A accents plus the essential symbols (arrows, ≤ ≥ ≠ ≈ ∞, fractions, superscripts, ° ™ © € £ ¥, bullets and dashes). Five weights with italics, variable font, web files. About 0.7 MB of unhinted TTF for all ten styles, about 0.3 MB of WOFF2. |
+| **JetFlex Sans Complete** | Everything in the main download plus Cyrillic, Greek, Vietnamese, Thai, Arabic and Persian. About 3.8 MB. |
+| **JetFlex Mono** | Fixed-width companion for terminals and code. |
+| **JetFlex Mono Icons** | JetFlex Mono with icon glyphs merged in. |
+
+Chinese, Japanese and Korean are not included yet. A separate CJK download is planned; until then list a system CJK font after JetFlex Sans in your CSS font stack.
+
+## What is in v0.5
 
 - Five weights (Light, Regular, Medium, SemiBold, Bold), each with a true italic
 - Variable font (`wght` axis 300 to 700) in upright and italic, plus static fonts
 - Formats: TTF (hinted, for Windows and desktop apps), OTF (CFF), WOFF2 for the web
 - Latin (Basic, Latin-1, Extended-A), Cyrillic, Greek and Vietnamese, plus Thai, Arabic and Persian in the static fonts (the variable fonts stay Latin, Cyrillic, Greek and Vietnamese), plus common punctuation, currency, arrows, math, fractions and super/subscripts
-- OpenType features: `frac`, `sups`, `subs`, `sinf`, `numr`, `dnom` and `case` (digits are tabular by default)
+- OpenType features: `zero` (slashed zero), `frac`, `sups`, `subs`, `sinf`, `numr`, `dnom` and `case` (digits are tabular by default)
 - Tabular digits, so numbers line up in tables
 - Class-based kerning (about 3,500 pairs per weight, applied to accented letters too)
 - Euro and other currency signs, arrows, common math symbols, fractions and superscripts
@@ -36,7 +47,7 @@ Download the zip from the Releases page, or build from source below.
 | Web | `npm install jetflex-sans` and import `jetflex-sans/css`, or copy `dist/web` |
 | Any app | Open the TTF or OTF in the folder and use your system's font install |
 
-Use `install.sh variable` or `install.ps1 -Kind variable` for the variable font. Some older apps handle static fonts better, so the default is static TTF.
+Use `install.sh complete` for the Complete download and `install.sh variable` for the variable font (on Windows, `install.ps1 -Kind complete` or `-Kind variable`). Some older apps handle static fonts better, so the default is static TTF.
 
 ### On a website
 

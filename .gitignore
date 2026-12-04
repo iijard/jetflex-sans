@@ -4,6 +4,7 @@ build/
 fonts/
 release/
 dist/icons/
+dist/complete/
 # scratch
 test/
 __pycache__/

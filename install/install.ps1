@@ -1,9 +1,9 @@
 # Install JetFlex Sans for the current user on Windows (no admin needed).
-# Usage: powershell -ExecutionPolicy Bypass -File install.ps1 [-Kind ttf|otf|variable|mono|mono-variable|icons]
-param([ValidateSet('ttf','otf','variable','mono','mono-variable','icons')][string]$Kind = 'ttf')
+# Usage: powershell -ExecutionPolicy Bypass -File install.ps1 [-Kind ttf|otf|variable|complete|complete-otf|mono|mono-variable|icons]
+param([ValidateSet('ttf','otf','variable','complete','complete-otf','mono','mono-variable','icons')][string]$Kind = 'ttf')
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$map = @{ 'mono' = 'mono\ttf'; 'mono-variable' = 'mono\variable' }
+$map = @{ 'complete' = 'complete\ttf'; 'complete-otf' = 'complete\otf'; 'mono' = 'mono\ttf'; 'mono-variable' = 'mono\variable' }
 if ($map.ContainsKey($Kind)) { $path = $map[$Kind] } else { $path = $Kind }
 $src = Join-Path $here "..\dist\$path"
 if (-not (Test-Path $src)) { $src = Join-Path $here "..\$Kind" }

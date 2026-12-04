@@ -45,6 +45,30 @@ def _add(font, name, glyph, adv):
         pass
 
 
+def add_alt_zero(font, wght, italic):
+    """Slashed zero for the `zero` feature, taken from the full JetBrains Mono release and fitted to our zero."""
+    import jbmfull
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+    if not jbmfull.available():
+        return
+    src = jbmfull.FULL / ("JetBrainsMono-Italic[wght].ttf" if italic else "JetBrainsMono[wght].ttf")
+    inst = instancer.instantiateVariableFont(TTFont(src), {"wght": wght}, inplace=False)
+    gs = inst.getGlyphSet()
+    if "zero.zero" not in gs:
+        return
+    zero = font.getBestCmap()[0x30]
+    ours = BoundsPen(font.getGlyphSet()); font.getGlyphSet()[zero].draw(ours)
+    alt = BoundsPen(gs); gs["zero.zero"].draw(alt)
+    (ox0, oy0, ox1, oy1), (ax0, ay0, ax1, ay1) = ours.bounds, alt.bounds
+    sx, sy = (ox1 - ox0) / (ax1 - ax0), (oy1 - oy0) / (ay1 - ay0)
+    rec = DecomposingRecordingPen(gs); gs["zero.zero"].draw(rec)
+    pen = TTGlyphPen(None)
+    rec.replay(TransformPen(pen, (sx, 0, 0, sy, ox0 - ax0 * sx, oy0 - ay0 * sy)))
+    _add(font, "zero.zero", pen.glyph(), font["hmtx"][zero][0])
+
+
 def make_glyphs(font):
     cm = font.getBestCmap()
     angle = -(font["post"].italicAngle or 0.0)
@@ -87,6 +111,8 @@ def add_gsub(font):
     cs = [(cm[c], cm[c] + ".case") for c in CASE_CODES if c in cm and cm[c] + ".case" in order]
     if cs:
         fea.append("feature case { " + " ".join(f"sub {a} by {b};" for a, b in cs) + " } case;")
+    if "zero.zero" in order:
+        fea.append("feature zero { sub zero by zero.zero; } zero;")
     dg = " ".join(digits)
     fea.append(f"@dig = [{dg}];")
     fea.append(f"lookup FracNum {{ {pairs(digits, num)} }} FracNum;")
