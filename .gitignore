@@ -1,0 +1,10 @@
+# build inputs and outputs
+src/
+build/
+fonts/
+release/
+dist/icons/
+# scratch
+test/
+__pycache__/
+*.pyc

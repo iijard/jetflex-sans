@@ -1,0 +1,11 @@
+/* JetFlex Sans, static weights (use jetflex-sans.css for the variable font) */
+@font-face{font-family:"JetFlex Sans";font-style:normal;font-weight:300;font-display:swap;src:url("JetFlexSans-Light.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:italic;font-weight:300;font-display:swap;src:url("JetFlexSans-LightItalic.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("JetFlexSans-Regular.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:italic;font-weight:400;font-display:swap;src:url("JetFlexSans-Italic.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:normal;font-weight:500;font-display:swap;src:url("JetFlexSans-Medium.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:italic;font-weight:500;font-display:swap;src:url("JetFlexSans-MediumItalic.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("JetFlexSans-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:italic;font-weight:600;font-display:swap;src:url("JetFlexSans-SemiBoldItalic.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:normal;font-weight:700;font-display:swap;src:url("JetFlexSans-Bold.woff2") format("woff2")}
+@font-face{font-family:"JetFlex Sans";font-style:italic;font-weight:700;font-display:swap;src:url("JetFlexSans-BoldItalic.woff2") format("woff2")}

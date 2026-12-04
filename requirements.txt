@@ -1,0 +1,9 @@
+fonttools[woff]>=4.50
+brotli
+freetype-py
+numpy
+pillow
+playwright
+ttfautohint-py
+cffsubr
+opentype-sanitizer

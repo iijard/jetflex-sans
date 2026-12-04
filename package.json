@@ -1,0 +1,17 @@
+{
+  "name": "jetflex-sans",
+  "version": "0.4.0",
+  "description": "JetFlex Sans: a proportional font with a terminal look. Variable and static WOFF2/TTF/OTF.",
+  "keywords": ["font", "typeface", "sans", "variable-font", "woff2", "terminal"],
+  "license": "OFL-1.1",
+  "author": "JD",
+  "style": "dist/web/jetflex-sans.css",
+  "files": ["dist/web", "dist/variable", "dist/ttf", "dist/otf", "OFL.txt", "README.md"],
+  "exports": {
+    ".": "./dist/web/jetflex-sans.css",
+    "./css": "./dist/web/jetflex-sans.css",
+    "./static.css": "./dist/web/jetflex-sans-static.css",
+    "./dist/*": "./dist/*"
+  },
+  "sideEffects": ["*.css"]
+}

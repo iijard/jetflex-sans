@@ -1,0 +1,16 @@
+# Maintainer: JD <jd@users.noreply.github.com>
+pkgname=ttf-jetflex-sans
+pkgver=0.4
+pkgrel=1
+pkgdesc="Proportional font with a terminal look (JetBrains Mono letter shapes)"
+arch=('any')
+url="https://github.com/OWNER/jetflex-sans"
+license=('OFL-1.1')
+source=("$url/releases/download/v$pkgver/JetFlexSans-$pkgver.zip")
+sha256sums=('SKIP')
+
+package() {
+  cd "JetFlexSans-$pkgver"
+  install -Dm644 ttf/*.ttf -t "$pkgdir/usr/share/fonts/TTF/"
+  install -Dm644 OFL.txt "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+}

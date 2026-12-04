@@ -1,0 +1,27 @@
+{
+  "version": "0.4",
+  "description": "JetFlex Sans, a proportional font with a terminal look",
+  "homepage": "https://github.com/OWNER/jetflex-sans",
+  "license": "OFL-1.1",
+  "url": "https://github.com/OWNER/jetflex-sans/releases/download/v0.4/JetFlexSans-0.4.zip",
+  "hash": "REPLACE_WITH_SHA256_OF_ZIP",
+  "extract_dir": "JetFlexSans-0.4",
+  "installer": {
+    "script": [
+      "$fontDir = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\"",
+      "New-Item -ItemType Directory -Force $fontDir | Out-Null",
+      "Get-ChildItem \"$dir\\ttf\\*.ttf\" | ForEach-Object { Copy-Item $_.FullName $fontDir -Force; New-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts' -Name \"$($_.BaseName) (TrueType)\" -Value \"$fontDir\\$($_.Name)\" -Force | Out-Null }"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "Get-ChildItem \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\JetFlexSans*\" | Remove-Item -Force",
+      "(Get-Item 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts').Property | Where-Object { $_ -like 'JetFlexSans*' } | ForEach-Object { Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts' -Name $_ }"
+    ]
+  },
+  "checkver": "github",
+  "autoupdate": {
+    "url": "https://github.com/OWNER/jetflex-sans/releases/download/v$version/JetFlexSans-$version.zip",
+    "extract_dir": "JetFlexSans-$version"
+  }
+}
